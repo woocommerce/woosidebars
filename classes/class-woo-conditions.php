@@ -54,7 +54,6 @@ class Woo_Conditions {
 	 * @return void
 	 */
 	public function __construct () {
-		$this->meta_box_settings['title'] = __( 'Conditions', 'woosidebars' );
 		$this->upper_limit = intval( apply_filters( 'woosidebars_upper_limit', 200 ) );
 
 		if ( is_admin() && get_post_type() == $this->token || ! get_post_type() ) {
@@ -497,6 +496,10 @@ class Woo_Conditions {
 	 * @return void
 	 */
 	public function meta_box_setup () {
+		if ( ! isset( $this->meta_box_settings['title'] ) ) {
+			$this->meta_box_settings['title'] = __( 'Conditions', 'woosidebars' );
+		}
+
 		add_meta_box( 'woosidebars-conditions', esc_html( $this->meta_box_settings['title'] ), array( $this, 'meta_box_content' ), $this->token, 'normal', 'low' );
 	} // End meta_box_setup()
 
